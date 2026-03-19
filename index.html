@@ -2,38 +2,39 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
-<title>اختبار نطق الحروف 😁</title>
+<title>اختبار نطق الحروف</title>
 <style>
 body {
+    direction: rtl;
     text-align: center;
     font-family: Arial;
-    direction: rtl;
-    margin-top: 100px;
+    margin-top: 150px;
+}
+#letter {
+    font-size: 120px;
+    font-weight: bold;
 }
 #message {
-    margin-top: 20px;
-    font-size: 20px;
+    margin-top: 30px;
+    font-size: 22px;
     color: red;
 }
 button {
-    padding: 10px 20px;
+    margin-top: 40px;
+    padding: 10px 25px;
     font-size: 18px;
 }
 </style>
 </head>
 <body>
 
-<h2>انطق الحروف الأبجدية بالترتيب بصوت عالي 😎</h2>
-<h3 id="letters">ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي</h3>
-
+<div id="letter">ا</div>
+<div id="message"></div>
 <button onclick="startRecognition()">ابدأ</button>
 
-<div id="message"></div>
-
 <script>
-const letters = ["ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","هـ","و","ي"];
+const letters = ["ا","ب","ت","ث","ج","ح"];
 let currentIndex = 0;
-let prankLetter = "ش";
 
 function startRecognition() {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -46,13 +47,18 @@ function startRecognition() {
 
         if (speech.includes(letters[currentIndex])) {
 
-            if (letters[currentIndex] === prankLetter) {
-                document.getElementById("message").innerText = "الصوت مش واضح! يرجى رفع صوتك أكثر 😂";
+            // لو وصلنا لحرف ح
+            if (letters[currentIndex] === "ح") {
+                document.getElementById("message").innerText = 
+                "الصوت غير واضح يرجى رفع صوتك";
                 return;
             }
 
             currentIndex++;
-            document.getElementById("message").innerText = "كمل 👍";
+
+            if (currentIndex < letters.length) {
+                document.getElementById("letter").innerText = letters[currentIndex];
+            }
         }
     };
 
