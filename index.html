@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>اختبار نطق الحروف 😁</title>
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    direction: rtl;
+    margin-top: 100px;
+}
+#message {
+    margin-top: 20px;
+    font-size: 20px;
+    color: red;
+}
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<h2>انطق الحروف الأبجدية بالترتيب بصوت عالي 😎</h2>
+<h3 id="letters">ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي</h3>
+
+<button onclick="startRecognition()">ابدأ</button>
+
+<div id="message"></div>
+
+<script>
+const letters = ["ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","هـ","و","ي"];
+let currentIndex = 0;
+let prankLetter = "ش";
+
+function startRecognition() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = "ar-SA";
+    recognition.continuous = true;
+
+    recognition.onresult = function(event) {
+        let speech = event.results[event.results.length - 1][0].transcript.trim();
+
+        if (speech.includes(letters[currentIndex])) {
+
+            if (letters[currentIndex] === prankLetter) {
+                document.getElementById("message").innerText = "الصوت مش واضح! يرجى رفع صوتك أكثر 😂";
+                return;
+            }
+
+            currentIndex++;
+            document.getElementById("message").innerText = "كمل 👍";
+        }
+    };
+
+    recognition.start();
+}
+</script>
+
+</body>
+</html>
